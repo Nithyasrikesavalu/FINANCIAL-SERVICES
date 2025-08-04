@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusBank - Digital Banking Platform</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-blue: #2563eb;
+      --dark-blue: #1e40af;
+      --accent-teal: #0d9488;
+      --light-gray: #f3f4f6;
+      --dark-gray: #4b5563;
+    }
+    
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--light-gray);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+      color: white;
+      padding: 5rem 0;
+    }
+    
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--primary-blue);
+      margin-bottom: 1rem;
+    }
+    
+    .module-card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      height: 100%;
+      border-left: 4px solid var(--primary-blue);
+    }
+    
+    .module-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .user-module {
+      border-left-color: var(--primary-blue);
+    }
+    
+    .admin-module {
+      border-left-color: var(--accent-teal);
+    }
+    
+    .section-title {
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin: 3rem 0 1.5rem;
+      position: relative;
+      color: var(--dark-gray);
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--primary-blue);
+      border-radius: 2px;
+    }
+    
+    .admin-title:after {
+      background: var(--accent-teal);
+    }
+    
+    .security-badge {
+      background-color: #dcfce7;
+      color: #166534;
+      font-weight: 500;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+    }
+    
+    .tech-stack {
+      background-color: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    
+    .tech-icon {
+      font-size: 2rem;
+      color: var(--dark-gray);
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+    }
+    
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    
+    .timeline:before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--primary-blue);
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2rem;
+    }
+    
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+    
+    .timeline-dot {
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary-blue);
+      transform: translateX(-50%);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--primary-blue);">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="fas fa-university me-2"></i>NexusBank
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#features">Features</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#technology">Technology</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#roadmap">Roadmap</a>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-outline-light" href="#">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container text-center">
+      <h1 class="display-4 fw-bold mb-4">Next Generation Digital Banking</h1>
+      <p class="lead mb-5">A comprehensive financial platform designed for modern users and administrators</p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="#features" class="btn btn-light btn-lg px-4">Explore Features</a>
+        <a href="#" class="btn btn-outline-light btn-lg px-4">Demo Access</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Stats -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="stat-card text-center">
+            <div class="stat-number">15+</div>
+            <div class="text-muted">Integrated Modules</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card text-center">
+            <div class="stat-number">99.9%</div>
+            <div class="text-muted">Uptime Guarantee</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card text-center">
+            <div class="stat-number">256-bit</div>
+            <div class="text-muted">Encryption</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card text-center">
+            <div class="stat-number">24/7</div>
+            <div class="text-muted">Support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- User Features -->
+  <section id="features" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">User Portal Features</h2>
+      <p class="text-center text-muted mb-5">Comprehensive financial management tools for personal and business banking</p>
+      
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <!-- Dashboard -->
+        <div class="col">
+          <div class="card module-card h-100 user-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="fas fa-tachometer-alt"></i>
+              </div>
+              <h5 class="card-title">Smart Dashboard</h5>
+              <p class="card-text">
+                Personalized financial overview with:
+                <ul>
+                  <li>Account balances & quick transfers</li>
+                  <li>Spending analytics & budgeting</li>
+                  <li>Upcoming bills & payment reminders</li>
+                  <li>Customizable widgets</li>
+                </ul>
+              </p>
+              <span class="security-badge"><i class="fas fa-shield-alt me-1"></i> Secure Access</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Accounts -->
+        <div class="col">
+          <div class="card module-card h-100 user-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="fas fa-wallet"></i>
+              </div>
+              <h5 class="card-title">Account Management</h5>
+              <p class="card-text">
+                Complete control over all account types:
+                <ul>
+                  <li>Savings, Current, and FD accounts</li>
+                  <li>Statement generation (PDF/CSV/Excel)</li>
+                  <li>Checkbook request & management</li>
+                  <li>Account switching & comparison</li>
+                </ul>
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Payments -->
+        <div class="col">
+          <div class="card module-card h-100 user-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="fas fa-exchange-alt"></i>
+              </div>
+              <h5 class="card-title">Payments & Transfers</h5>
+              <p class="card-text">
+                Multiple transfer options:
+                <ul>
+                  <li>IMPS/NEFT/RTGS/UPI transfers</li>
+                  <li>Beneficiary management with templates</li>
+                  <li>Recurring payment scheduling</li>
+                  <li>Bulk payment processing</li>
+                </ul>
+              </p>
+              <span class="security-badge"><i class="fas fa-lock me-1"></i> 2FA Protected</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Loans -->
+        <div class="col">
+          <div class="card module-card h-100 user-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="fas fa-hand-holding-usd"></i>
+              </div>
+              <h5 class="card-title">Loan Services</h5>
+              <p class="card-text">
+                Comprehensive loan management:
+                <ul>
+                  <li>Personal, Home, Auto, Education loans</li>
+                  <li>EMI calculator with prepayment options</li>
+                  <li>Document upload & status tracking</li>
+                  <li>Loan restructuring requests</li>
+                </ul>
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Cards -->
+        <div class="col">
+          <div class="card module-card h-100 user-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="far fa-credit-card"></i>
+              </div>
+              <h5 class="card-title">Card Services</h5>
+              <p class="card-text">
+                Complete card control center:
+                <ul>
+                  <li>Virtual & physical card management</li>
+                  <li>Spending limits & category controls</li>
+                  <li>Credit score monitoring</li>
+                  <li>Reward points redemption</li>
+                </ul>
+              </p>
+              <span class="security-badge"><i class="fas fa-bell me-1"></i> Instant Alerts</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Investments -->
+        <div class="col">
+          <div class="card module-card h-100 user-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <h5 class="card-title">Wealth Management</h5>
+              <p class="card-text">
+                Investment & insurance solutions:
+                <ul>
+                  <li>FD/RD with best rate comparison</li>
+                  <li>Mutual funds & SIP portfolio</li>
+                  <li>Insurance plan comparison tool</li>
+                  <li>Tax-saving investment planner</li>
+                </ul>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Features -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <h2 class="section-title text-center admin-title">Admin Portal Features</h2>
+      <p class="text-center text-muted mb-5">Powerful tools for bank staff and financial administrators</p>
+      
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <!-- Admin Dashboard -->
+        <div class="col">
+          <div class="card module-card h-100 admin-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="fas fa-desktop"></i>
+              </div>
+              <h5 class="card-title">Admin Dashboard</h5>
+              <p class="card-text">
+                Comprehensive operational overview:
+                <ul>
+                  <li>Real-time transaction monitoring</li>
+                  <li>System health & performance</li>
+                  <li>Fraud detection alerts</li>
+                  <li>Service request queue</li>
+                </ul>
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- User Management -->
+        <div class="col">
+          <div class="card module-card h-100 admin-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="fas fa-users-cog"></i>
+              </div>
+              <h5 class="card-title">User Management</h5>
+              <p class="card-text">
+                Complete customer administration:
+                <ul>
+                  <li>Account creation & verification</li>
+                  <li>Access control & permissions</li>
+                  <li>Activity logs & audit trails</li>
+                  <li>Customer segmentation</li>
+                </ul>
+              </p>
+              <span class="security-badge"><i class="fas fa-user-shield me-1"></i> Role-Based</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Loan Processing -->
+        <div class="col">
+          <div class="card module-card h-100 admin-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="fas fa-file-signature"></i>
+              </div>
+              <h5 class="card-title">Loan Processing</h5>
+              <p class="card-text">
+                End-to-end loan management:
+                <ul>
+                  <li>Application review workflow</li>
+                  <li>Document verification system</li>
+                  <li>Credit scoring integration</li>
+                  <li>Disbursement tracking</li>
+                </ul>
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- KYC -->
+        <div class="col">
+          <div class="card module-card h-100 admin-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="fas fa-id-card"></i>
+              </div>
+              <h5 class="card-title">KYC & Compliance</h5>
+              <p class="card-text">
+                Regulatory compliance tools:
+                <ul>
+                  <li>Automated document verification</li>
+                  <li>AML screening integration</li>
+                  <li>Periodic KYC updates</li>
+                  <li>Audit reporting</li>
+                </ul>
+              </p>
+              <span class="security-badge"><i class="fas fa-gavel me-1"></i> Compliant</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Reports -->
+        <div class="col">
+          <div class="card module-card h-100 admin-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="fas fa-chart-pie"></i>
+              </div>
+              <h5 class="card-title">Analytics & Reporting</h5>
+              <p class="card-text">
+                Data-driven insights:
+                <ul>
+                  <li>Custom report builder</li>
+                  <li>Business intelligence dashboards</li>
+                  <li>Regulatory reporting templates</li>
+                  <li>Export to multiple formats</li>
+                </ul>
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- System Admin -->
+        <div class="col">
+          <div class="card module-card h-100 admin-module">
+            <div class="card-body">
+              <div class="feature-icon">
+                <i class="fas fa-cogs"></i>
+              </div>
+              <h5 class="card-title">System Administration</h5>
+              <p class="card-text">
+                Platform configuration:
+                <ul>
+                  <li>Product & service management</li>
+                  <li>Rate & fee configuration</li>
+                  <li>Workflow customization</li>
+                  <li>API & integration management</li>
+                </ul>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology Stack -->
+  <section id="technology" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center">Technology Stack</h2>
+      <p class="text-center text-muted mb-5">Built with modern, secure technologies for optimal performance</p>
+      
+      <div class="tech-stack">
+        <div class="row text-center g-4">
+          <div class="col-md-2 col-4">
+            <div class="tech-icon">
+              <i class="fab fa-react"></i>
+            </div>
+            <div>React.js</div>
+          </div>
+          <div class="col-md-2 col-4">
+            <div class="tech-icon">
+              <i class="fab fa-node-js"></i>
+            </div>
+            <div>Node.js</div>
+          </div>
+          <div class="col-md-2 col-4">
+            <div class="tech-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <div>PostgreSQL</div>
+          </div>
+          <div class="col-md-2 col-4">
+            <div class="tech-icon">
+              <i class="fab fa-aws"></i>
+            </div>
+            <div>AWS</div>
+          </div>
+          <div class="col-md-2 col-4">
+            <div class="tech-icon">
+              <i class="fas fa-lock"></i>
+            </div>
+            <div>OAuth 2.0</div>
+          </div>
+          <div class="col-md-2 col-4">
+            <div class="tech-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div>256-bit AES</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row mt-5 g-4">
+        <div class="col-md-6">
+          <div class="card border-0 bg-light">
+            <div class="card-body">
+              <h5 class="card-title">Security Features</h5>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item bg-light">
+                  <i class="fas fa-check-circle text-success me-2"></i>
+                  Multi-factor authentication (SMS/Email/OTP)
+                </li>
+                <li class="list-group-item bg-light">
+                  <i class="fas fa-check-circle text-success me-2"></i>
+                  End-to-end encryption for all transactions
+                </li>
+                <li class="list-group-item bg-light">
+                  <i class="fas fa-check-circle text-success me-2"></i>
+                  Behavioral biometrics for fraud detection
+                </li>
+                <li class="list-group-item bg-light">
+                  <i class="fas fa-check-circle text-success me-2"></i>
+                  Regular security audits & penetration testing
+                </li>
+                <li class="list-group-item bg-light">
+                  <i class="fas fa-check-circle text-success me-2"></i>
+                  SOC 2 Type II compliant infrastructure
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card border-0 bg-light">
+            <div class="card-body">
+              <h5 class="card-title">Integration Capabilities</h5>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item bg-light">
+                  <i class="fas fa-plug text-primary me-2"></i>
+                  Core banking system integration
+                </li>
+                <li class="list-group-item bg-light">
+                  <i class="fas fa-plug text-primary me-2"></i>
+                  Payment gateways (Razorpay, PayU)
+                </li>
+                <li class="list-group-item bg-light">
+                  <i class="fas fa-plug text-primary me-2"></i>
+                  Credit bureau connectivity (CIBIL, Experian)
+                </li>
+                <li class="list-group-item bg-light">
+                  <i class="fas fa-plug text-primary me-2"></i>
+                  UPI & Aadhaar enabled payments
+                </li>
+                <li class="list-group-item bg-light">
+                  <i class="fas fa-plug text-primary me-2"></i>
+                  CRM & ERP system connectors
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section id="roadmap" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="section-title text-center">Development Roadmap</h2>
+      <p class="text-center text-muted mb-5">Our planned enhancements and upcoming features</p>
+      
+      <div class="timeline">
+        <!-- Q1 2024 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="ps-4">
+            <h5>Q1 2024</h5>
+            <div class="card bg-light border-0">
+              <div class="card-body">
+                <ul>
+                  <li>AI-powered financial assistant</li>
+                  <li>Voice banking capabilities</li>
+                  <li>Enhanced mobile app biometrics</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Q2 2024 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="ps-4">
+            <h5>Q2 2024</h5>
+            <div class="card bg-light border-0">
+              <div class="card-body">
+                <ul>
+                  <li>Open banking API platform</li>
+                  <li>Cryptocurrency tracking</li>
+                  <li>Predictive cash flow analysis</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Q3 2024 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="ps-4">
+            <h5>Q3 2024</h5>
+            <div class="card bg-light border-0">
+              <div class="card-body">
+                <ul>
+                  <li>Automated investment portfolios</li>
+                  <li>Carbon footprint tracking</li>
+                  <li>Family banking dashboard</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Q4 2024 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="ps-4">
+            <h5>Q4 2024</h5>
+            <div class="card bg-light border-0">
+              <div class="card-body">
+                <ul>
+                  <li>Blockchain-based document verification</li>
+                  <li>AR-powered branch locator</li>
+                  <li>Personalized financial education</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-5" style="background-color: var(--primary-blue); color: white;">
+    <div class="container text-center">
+      <h2 class="mb-4">Ready to Transform Your Digital Banking Experience?</h2>
+      <p class="lead mb-5">Join the financial platform trusted by thousands of users and institutions</p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="#" class="btn btn-light btn-lg px-4">Request Demo</a>
+        <a href="#" class="btn btn-outline-light btn-lg px-4">Contact Sales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <h5 class="mb-4">
+            <i class="fas fa-university me-2"></i>NexusBank
+          </h5>
+          <p>Innovative digital banking solutions for the modern financial landscape.</p>
+          <div class="mt-4">
+            <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-white me-3"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <h5 class="mb-4">Products</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-white">Personal Banking</a></li>
+            <li class="mb-2"><a href="#" class="text-white">Business Banking</a></li>
+            <li class="mb-2"><a href="#" class="text-white">Loans</a></li>
+            <li class="mb-2"><a href="#" class="text-white">Investments</a></li>
+            <li><a href="#" class="text-white">Insurance</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <h5 class="mb-4">Company</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#" class="text-white">About Us</a></li>
+            <li class="mb-2"><a href="#" class="text-white">Careers</a></li>
+            <li class="mb-2"><a href="#" class="text-white">News</a></li>
+            <li class="mb-2"><a href="#" class="text-white">Partners</a></li>
+            <li><a href="#" class="text-white">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5 class="mb-4">Stay Updated</h5>
+          <p>Subscribe to our newsletter for the latest updates</p>
+          <form class="mt-4">
+            <div class="input-group mb-3">
+              <input type="email" class="form-control" placeholder="Your email">
+              <button class="btn btn-primary" type="button">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <hr class="my-4 bg-secondary">
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0">&copy; 2024 NexusBank. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <a href="#" class="text-white me-3">Privacy Policy</a>
+          <a href="#" class="text-white me-3">Terms of Service</a>
+          <a href="#" class="text-white">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

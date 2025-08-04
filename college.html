@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Finance Portal</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Custom Styles */
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --info-color: #0dcaf0;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    padding-top: 56px;
+}
+
+/* Navigation */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+}
+.nav-link
+{
+    color:whitesmoke;
+    font-weight: bold;
+}
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                url('https://via.placeholder.com/1920x600') center/cover no-repeat;
+    margin-top: -56px;
+    padding-top: 100px !important;
+}
+
+/* Section Titles */
+.section-title {
+    position: relative;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--primary-color);
+}
+
+/* Cards */
+.card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+/* Tables */
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Payment Icons */
+.payment-icons {
+    margin-top: 15px;
+}
+
+/* Bank Details */
+.bank-details {
+    border-left: 3px solid var(--primary-color);
+}
+
+/* Accordion */
+.accordion-button:not(.collapsed) {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: var(--primary-color);
+}
+
+/* Footer */
+footer a {
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: var(--info-color) !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    body {
+        padding-top: 66px;
+    }
+    
+    .hero-section {
+        padding-top: 80px !important;
+        padding-bottom: 60px !important;
+    }
+    
+    .section-title:after {
+        width: 60px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-university me-2"></i>College Finance Portal
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link " href="#overview">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fee-structure">Fee Structure</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#payment-methods">Payment Methods</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#upcoming-payments">Upcoming Payments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section bg-light py-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">College Financial Information</h1>
+            <p class="lead text-muted">Access all financial details including fee structures, payment methods, and upcoming payment deadlines</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <!-- Finance Overview -->
+        <section id="overview" class="mb-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title mb-4"><i class="fas fa-chart-pie me-2"></i>Finance Overview</h2>
+                    <p class="lead">Welcome to the college finance portal. Here you can find all the financial information you need as a student.</p>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-primary">
+                        <div class="card-body text-center">
+                            <i class="fas fa-money-bill-wave fa-3x text-primary mb-3"></i>
+                            <h3 class="card-title">Fee Structure</h3>
+                            <p class="card-text">Detailed breakdown of fees for all courses offered by the college.</p>
+                            <a href="#fee-structure" class="btn btn-outline-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-success">
+                        <div class="card-body text-center">
+                            <i class="fas fa-credit-card fa-3x text-success mb-3"></i>
+                            <h3 class="card-title">Payment Methods</h3>
+                            <p class="card-text">Multiple convenient ways to pay your college fees.</p>
+                            <a href="#payment-methods" class="btn btn-outline-success">View Options</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-warning">
+                        <div class="card-body text-center">
+                            <i class="fas fa-calendar-alt fa-3x text-warning mb-3"></i>
+                            <h3 class="card-title">Payment Deadlines</h3>
+                            <p class="card-text">Important dates for upcoming fee payments.</p>
+                            <a href="#upcoming-payments" class="btn btn-outline-warning">View Schedule</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fee Structure -->
+        <section id="fee-structure" class="mb-5 py-4 bg-light rounded">
+            <div class="container">
+                <h2 class="section-title text-center mb-4"><i class="fas fa-table me-2"></i>Course Fee Structure</h2>
+                <p class="text-center mb-4">Below is the detailed fee structure for all courses offered at our college.</p>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Course</th>
+                                <th>Duration</th>
+                                <th>Tuition Fee</th>
+                                <th>Exam Fee</th>
+                                <th>Library Fee</th>
+                                <th>Total (Annual)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>B.Tech Computer Science</td>
+                                <td>4 Years</td>
+                                <td>₹85,000</td>
+                                <td>₹5,000</td>
+                                <td>₹3,000</td>
+                                <td>₹93,000</td>
+                            </tr>
+                            <tr>
+                                <td>B.Tech Mechanical</td>
+                                <td>4 Years</td>
+                                <td>₹75,000</td>
+                                <td>₹5,000</td>
+                                <td>₹3,000</td>
+                                <td>₹83,000</td>
+                            </tr>
+                            <tr>
+                                <td>B.Tech Electrical</td>
+                                <td>4 Years</td>
+                                <td>₹78,000</td>
+                                <td>₹5,000</td>
+                                <td>₹3,000</td>
+                                <td>₹86,000</td>
+                            </tr>
+                            <tr>
+                                <td>MBA</td>
+                                <td>2 Years</td>
+                                <td>₹1,20,000</td>
+                                <td>₹8,000</td>
+                                <td>₹5,000</td>
+                                <td>₹1,33,000</td>
+                            </tr>
+                            <tr>
+                                <td>B.Sc Computer Science</td>
+                                <td>3 Years</td>
+                                <td>₹45,000</td>
+                                <td>₹4,000</td>
+                                <td>₹2,500</td>
+                                <td>₹51,500</td>
+                            </tr>
+                            <tr>
+                                <td>B.Com</td>
+                                <td>3 Years</td>
+                                <td>₹35,000</td>
+                                <td>₹3,500</td>
+                                <td>₹2,000</td>
+                                <td>₹40,500</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Note:</strong> Additional one-time admission fee of ₹10,000 applies to all courses. Hostel fees are separate.
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment Methods -->
+        <section id="payment-methods" class="mb-5 py-4">
+            <div class="container">
+                <h2 class="section-title text-center mb-4"><i class="fas fa-money-check-alt me-2"></i>Payment Methods</h2>
+                <p class="text-center mb-4">Choose from multiple convenient payment options to pay your college fees.</p>
+                
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-success text-white">
+                                <h3 class="mb-0"><i class="fas fa-mobile-alt me-2"></i>Online Payments</h3>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="text-success">UPI Payment</h4>
+                                <p>Scan the QR code below or use our UPI ID to make instant payments:</p>
+                                <div class="text-center mb-3">
+                                    <img src="https://via.placeholder.com/150" alt="UPI QR Code" class="img-fluid border p-2" style="max-width: 150px;">
+                                    <p class="mt-2"><strong>UPI ID:</strong> collegefinance@upi</p>
+                                </div>
+                                
+                                <h4 class="text-success mt-4">Net Banking</h4>
+                                <p>Pay directly through our payment gateway:</p>
+                                <a href="#" class="btn btn-success">Pay Now</a>
+                                
+                                <h4 class="text-success mt-4">Credit/Debit Card</h4>
+                                <p>We accept all major credit and debit cards:</p>
+                                <div class="payment-icons">
+                                    <i class="fab fa-cc-visa fa-2x me-2 text-primary"></i>
+                                    <i class="fab fa-cc-mastercard fa-2x me-2 text-danger"></i>
+                                    <i class="fab fa-cc-amex fa-2x me-2 text-info"></i>
+                                    <i class="fab fa-cc-discover fa-2x text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-primary text-white">
+                                <h3 class="mb-0"><i class="fas fa-university me-2"></i>Offline Payments</h3>
+                            </div>
+                            <div class="card-body">
+                                <h4 class="text-primary">Bank Transfer</h4>
+                                <p>Transfer funds directly to our college bank account:</p>
+                                <div class="bank-details p-3 bg-light rounded">
+                                    <p><strong>Account Name:</strong> College Name Fee Account</p>
+                                    <p><strong>Account Number:</strong> 1234567890</p>
+                                    <p><strong>Bank Name:</strong> State Bank of India</p>
+                                    <p><strong>Branch:</strong> College Branch</p>
+                                    <p><strong>IFSC Code:</strong> SBIN0001234</p>
+                                </div>
+                                
+                                <h4 class="text-primary mt-4">Cash Payment</h4>
+                                <p>Pay in person at the college finance office:</p>
+                                <ul>
+                                    <li>Monday to Friday: 9:00 AM to 4:00 PM</li>
+                                    <li>Saturday: 9:00 AM to 1:00 PM</li>
+                                    <li>Closed on Sundays and public holidays</li>
+                                </ul>
+                                
+                                <h4 class="text-primary mt-4">Demand Draft</h4>
+                                <p>Submit a demand draft in favor of:</p>
+                                <p><strong>"College Name Fee Account"</strong> payable at your city.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning mt-3">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Important:</strong> Always mention your student ID in the payment reference. Payments may take 24-48 hours to reflect in your account.
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Payments -->
+        <section id="upcoming-payments" class="mb-5 py-4 bg-light rounded">
+            <div class="container">
+                <h2 class="section-title text-center mb-4"><i class="fas fa-calendar-check me-2"></i>Upcoming Payment Deadlines</h2>
+                <p class="text-center mb-4">Important dates for fee payments in the current academic year.</p>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card">
+                            <div class="card-header bg-info text-white">
+                                <h3 class="mb-0">First Year Students</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Admission Fee
+                                        <span class="badge bg-primary rounded-pill">Due: June 15, 2023</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        First Semester Fee
+                                        <span class="badge bg-primary rounded-pill">Due: July 10, 2023</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Second Semester Fee
+                                        <span class="badge bg-primary rounded-pill">Due: December 5, 2023</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="card">
+                            <div class="card-header bg-info text-white">
+                                <h3 class="mb-0">Continuing Students</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Third Semester Fee
+                                        <span class="badge bg-primary rounded-pill">Due: July 15, 2023</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Fourth Semester Fee
+                                        <span class="badge bg-primary rounded-pill">Due: December 10, 2023</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Exam Fee (All Semesters)
+                                        <span class="badge bg-primary rounded-pill">Due: November 1, 2023</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>Late Payment Penalty:</strong> A late fee of ₹500 per week will be charged for payments made after the due date.
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="mb-5 py-4">
+            <div class="container">
+                <h2 class="section-title text-center mb-4"><i class="fas fa-question-circle me-2"></i>Frequently Asked Questions</h2>
+                
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                When will I get my fee receipt after payment?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                For online payments, you'll receive an automated receipt via email immediately. For offline payments, receipts will be issued within 3 working days. You can also download receipts from the student portal.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                Are there any installment options available?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, installment options are available for annual fees. You can pay 60% at the beginning of the academic year and the remaining 40% before the start of the second semester. A processing fee of ₹1000 applies for installment payments.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                What is the refund policy for fees?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Admission fees are non-refundable. Tuition fees are refundable (minus ₹5000 processing fee) if requested before the start of classes. No refunds are provided after classes begin.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                How can I get a fee concession or scholarship?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Fee concessions and scholarships are available based on merit and financial need. Please contact the scholarship cell with your academic records and income certificate. Applications must be submitted before July 30 each year.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5><i class="fas fa-university me-2"></i>College Finance</h5>
+                    <p>Providing transparent financial information to all our students.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#overview" class="text-white">Finance Overview</a></li>
+                        <li><a href="#fee-structure" class="text-white">Fee Structure</a></li>
+                        <li><a href="#payment-methods" class="text-white">Payment Methods</a></li>
+                        <li><a href="#upcoming-payments" class="text-white">Payment Deadlines</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Contact</h5>
+                    <p><i class="fas fa-envelope me-2"></i>finance@college.edu</p>
+                    <p><i class="fas fa-phone me-2"></i>+91 9876543210</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>College Street, City - 123456</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2023 College Name. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
